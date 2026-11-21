@@ -1,0 +1,360 @@
+
+/*Con "*" digo que a todos los elementos de la pagina le hago eso */
+* {
+    /*Esto es para hacer el reset*/
+  margin: 0;
+  padding: 0;
+  /*El border box es para que el borde no sume . Es decir si la caja tiene 10px y quieres que con 
+  el borde ocupe 10px pues le pones border box porque si tu a esos 10px le pones un borde de 
+  5px entonces la caja y el borde serian 15px , sin embargo tu querias que solo fueran 10px todo*/
+  box-sizing: border-box;
+}
+
+/*En root creo variables para todo el css*/
+:root{
+    --primary: #3b4550;
+    --primary-dark: #0a3d66;
+    --primary-hover: #0d5ba8;
+    --primary-light: #09f;
+    --background: #06182a;
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    /*Para poner opacidad se hace con el rgba y le pones al final el 0.1 o lo que sea
+    , ese 0.1 es 10% de opacidad*/
+    --border: rgba(255, 255, 255, 0.1); 
+    --card-bg: #1e293b;
+    /*30% de opacidad*/
+    --shadow: rgba(0, 0, 0, 0.3);
+    --input-bg: #1e293b;
+    --hsla-example: hsla(210, 100%, 56%, 1);
+}
+
+body{
+
+    /*Con esto digo que todo el body tiene estos parametros por defecto aunque yo luego puedo 
+    cambiarlo fuera del body*/
+
+    /*Recomendable poner la del sistema */
+    font-family: system-ui;
+    background-color: var(--background); /*Con var(--background) digo que el color es la 
+    variable que hemos definido arriba*/
+    color: var(--text-primary); /*Color del texto*/
+    /*Siempre usar este min-height para que la pagina siempre use toda la pantalla y no se quede
+    zonas en blanco . 100vh es que use el 100% del viewport en el height*/
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /*El line-height es el espacio entre lineas . Con 1 estarian normal y cuanto mas le pongas
+    mas separacion entre lineas habrá*/
+    line-height: 1.6;
+
+}
+
+
+/*Con font-face lo que se hace es meter una fuente de internet*/
+@font-face {
+    /*Con esto digo , creo una funete nueva que se llama Inter Variable cuyo font-style sea normal
+    etc y luego con el src pongo el enlace a donde copio esa fuente de internet*/
+    font-family: 'Inter Variable'; /*Este nombre se lo pongo yo*/
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--primary-light);
+  }
+}
+
+/*Cojer los parrafos que esten justo despues de un h1*/
+h1 + p {
+
+    /*El text-wrap lo que hace esque te reparte de forma equilibrada el texto entre varias lineas.
+    Por ejemplo , sin text-wrap = hola me llamo javier  
+                                  Guerrero
+                                  
+                 con text-wrap = hola me llamo 
+                                 javier Guerrero*/
+
+    text-wrap: balance;
+    /*El margen con lo de abajo*/
+    margin-bottom: 2rem
+}
+
+/*Header*/
+
+header{
+    background-color: var(--background);
+    display: flex;
+    /*Primer valor arriba y abajo y segundo valor derecha e izquierda*/
+    padding: .5rem 1rem;
+    justify-content: space-between;
+    /*En el horizontal los alineo en el centro*/
+    align-items: center;
+    gap: 2rem;
+
+}
+
+/*No pongo el nav dentro del header porque hay otro nav en otro lado y asi hago que se aplique
+a los dos y no solo al del header*/
+nav{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    /*Los a de dentro del nav*/
+    a{
+        text-decoration: none;
+        /*Si no pongo el color dentro del a no funciona*/
+        color: var(--text-secondary);
+        /*El font-weight es para hacer mas grande la letra*/
+        font-weight: 500;
+        /*El transition lo que hace esque por ejemplo a la propiedad color le pones 0,2segundos para 
+        que el cambio entre el normal y hover sea de 0,2segundos para suavizarlo un poco y que no sea
+        tan directo*/
+        transition: color 0.2s;
+      
+        /*El focus en teoria es cuando escribes en un input , aqui no se ve y no tiene mucho sentido*/
+        &:hover, &:focus {
+            color: var(--primary);
+            /*El outline es para quitar una linea exterior que es parecido al border . Se hace esto 
+            porque al hacer focus se suele activar el outline */
+            outline: none;
+    }
+    }
+}
+
+header div{
+    display: flex;
+    /*Para dar espacio entre los dos div*/
+    gap: 1rem;
+}
+
+header div a{
+    text-decoration: none;
+    color: var(--text-primary);
+    border-radius: 0.5rem;
+    /*Arriba y abajo , izquierda y derecha*/
+    padding: 0.3rem 0.5rem;
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: 0.2rem solid var(--text-muted);
+    background-color: var(--text-muted);
+
+    /*Para coger el ultimo div*/
+    &:last-child{
+        border: 0.2rem solid var(--primary-hover);
+        background-color: var(--primary-hover);
+    }
+}
+
+/*Cojo el primer section que sea hijo del main (es decir que el section sea el primer section dentro
+del main) y luego ese section que sea el primer section */
+
+/*Se pone el mayor para que sea si o si el primer section solo*/
+main > section:nth-child(1) {
+    height: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+    padding-top: 36px;
+    }
+
+    /*Coje la primera imagen del section*/
+    & > img {
+        /*Pongo el positioin absolute para que quede por debajo */
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        /*El object-fit : cover lo que hace esque la imagen ocupe todo el espacio que le he dado*/
+        object-fit: cover;
+        /*Con el z-index -1 directamente digo la imagen se ponga por debajo y no tengo que decir por
+        ejemplo imagen tiene z-index = 1 y lo demas z-index = 2*/
+        z-index: -1;
+        left: 0;
+        right: 0;
+        /*Esto hace un degradado de arriba a abajo donde al principio le haces un 5% de un color
+        ,es decir que la mascara no tapa casi la imagen y despues le aplicas un 80% de otro color para 
+        que la imagen casi no se vea*/
+        mask-image: linear-gradient(to bottom, rgba(16, 25, 34, 1) 5%, rgba(16, 25, 34, 0) 80%);
+  }
+}
+
+form{
+    /*Pongo el maximo que es mas o menos lo que quiero*/
+    max-width: 42rem;
+    /*Con esto digo que ocupe el 100% del espacio que es el 42rem*/
+    width: 100%;
+    margin: 0 auto;
+    padding-inline: 1rem;
+}
+
+form svg{
+    margin-left: 0.5rem;
+}
+
+form > div{
+    background-color: var(--input-bg);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 15px -3px var(--shadow);
+}
+
+/*Esto es para coger el input dentro de un form y que el input sea el que tenga type = "text"*/
+form input[type="text"]{
+    /**/
+    /*Con el flex 1 hace que el input se estire lo maximo posible */
+    flex: 1;
+    /*Para que el fondo se vea transparente*/
+    background: transparent;
+    /*Con el border = none y el outline = none quito lo que se pone al escribir*/
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    padding: 0.75rem 0.5rem;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+form input[type="text"]::placeholder {
+  color: #64748b;
+}
+
+button{
+    background-color: var(--primary-light);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    color: var(--text-primary);
+    font-weight: 400;
+    /*Para que cuando pase por encima se ponga como el cursor para pulsar*/
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    font-size: 1rem;
+    white-space: nowrap;
+
+    &:hover, /* Cuando el ratón está encima */
+    &:focus { /* Cuando hago foco en el raton */
+        /*Cambio el fondo*/
+        background-color: var(--primary-hover);
+        /*Le pongo un outline que es parecido al borde de color blanco*/
+        outline: 2px solid white;
+        /*Lo que hace el offset esque cuando pasas el raton por encima el outline se aumenta 2px 
+        y ademas se hace como unos segundos despues y parece una animacion */ 
+        outline-offset: 2px;
+    }
+
+    /*El active es cuando pulsas */
+    &:active { 
+        /*esto lo que hace esque reduce un 10% el tamaño del boton*/ 
+        transform: scale(0.90)
+    }
+
+    /*Cuando el boton esta disabled le quitas opacidad poniendole 50% y le quitas lo de cursor pointer
+    para que cuando pases por encima no aparezca para pulsar el boton*/
+    &:disabled {
+        opacity: .5;
+        pointer-events: none;
+    }
+
+    
+}
+
+main > section:nth-child(2) {
+    padding-inline: 1rem;
+    background-color: var(--background);
+    padding-top: 2rem;
+
+    & > header {
+    gap: 0.5rem;
+    flex-direction: column;
+
+    h2 {
+      margin-bottom: 0;
+    }
+
+    p {
+      opacity: .75;
+      text-align: center;
+    }
+  }
+}
+
+hr{
+    /*Lo pongo casi transparente*/
+    border: 0;
+}
+
+article{
+    text-align: center;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    background-color: var(--card-bg);
+    padding: 2rem;
+    margin-bottom: 16px;
+    border-radius: 0.5rem;
+    /*Para la sombra que se ve alrededor*/
+    /*El primer px es hacia los lados , el segundo arriba y abajo y el tercero es cuanto difuminado quiero*/
+    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.5);
+
+    svg{
+        width: 4rem;
+        height: 4rem;
+        background-color: var(--primary-dark);
+        color: var(--primary-light);
+        border-radius: 100%;
+        /*Se hace mas pequeño el svg cuanto mas grande hago el padding porque al tener border box se hace
+        mas grande el circulo pero hay menos espacio para el svg*/
+        padding: 16px;
+        
+    }
+    
+}
+
+.cartas{
+    display: grid;
+    /*Basicamente lo que digo esque se vaya ajustando pero que minimo tenga o 280px o 1fr para 
+    que se ajuste a meter una cartas mas*/
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+}
+
+
+footer{
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding: 16px;
+
+    small {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    }
+}
+
+
+
+
+
