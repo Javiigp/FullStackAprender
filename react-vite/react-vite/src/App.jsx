@@ -31,7 +31,7 @@ function App() {
 
         <Cards />
 
-        <Paginacion currentPage = {5} totalPages = {8}/>
+        <Paginacion />
 
         <hr className="hr" />
 

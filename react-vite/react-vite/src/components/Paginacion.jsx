@@ -1,7 +1,8 @@
 
 //Pongo parametros para esta funcion . Para ello los pongo entre {}
 
-export function Paginacion({currentPage , totalPages}){
+//Le pongo valores por defecto porque si no al llamarlo en el otro sitio no lo cogeria porque no le estariamos dando ningun valor
+export function Paginacion({currentPage = 1 , totalPages = 10}){
 
   //Array From lo que hace crear un array [...] con el numero de elementos que le demos . Por ejemplo si digo Array.from({length:2}) me crea [undefined,undefined] 
   // . Basicamente una lista con dos elementos
@@ -12,6 +13,14 @@ export function Paginacion({currentPage , totalPages}){
   const pages = Array.from({length:totalPages} , (_,index) => index +1)
   //El indice +1 es porque la paginacion va de 1,2,3,4... y no de 0,1,2,3...
 
+  //Esto es para que si estas en la ultima o en la primera pagina no te deje dar hacia adelante o hacia atras
+
+  const isFirstPage = currentPage === 1
+  const isLastPage = currentPage === totalPages
+  //Si es la primera pagina entonces hacer pointerEvent none y que casi no tenga opacidad
+  const stylePrevButton = isFirstPage ? { pointerEvents : "none" , opacity: 0.5} : {}
+  const styleNextButton = isLastPage ? { pointerEvents : "none" , opacity: 0.5} : {}
+
   return(
     <section className="nav">
 
@@ -19,7 +28,8 @@ export function Paginacion({currentPage , totalPages}){
 
             <ul>
 
-              <li>
+              {/*Con el style llamo al const con ese style */}
+              <li style={stylePrevButton}>
                 <a href="">{"<"}</a>
               </li>
 
@@ -44,7 +54,7 @@ export function Paginacion({currentPage , totalPages}){
 
               ))}
 
-              <li>
+              <li style={styleNextButton}>
                 <a href="">{">"}</a>
               </li>
 
