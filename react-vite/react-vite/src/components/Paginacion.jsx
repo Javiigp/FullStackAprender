@@ -1,8 +1,7 @@
 
 //Pongo parametros para esta funcion . Para ello los pongo entre {}
 
-//Le pongo valores por defecto porque si no al llamarlo en el otro sitio no lo cogeria porque no le estariamos dando ningun valor
-export function Paginacion({currentPage = 1 , totalPages = 10}){
+export function Paginacion({currentPage, totalPages, onPageChange}){
 
   //Array From lo que hace crear un array [...] con el numero de elementos que le demos . Por ejemplo si digo Array.from({length:2}) me crea [undefined,undefined] 
   // . Basicamente una lista con dos elementos
@@ -21,6 +20,24 @@ export function Paginacion({currentPage = 1 , totalPages = 10}){
   const stylePrevButton = isFirstPage ? { pointerEvents : "none" , opacity: 0.5} : {}
   const styleNextButton = isLastPage ? { pointerEvents : "none" , opacity: 0.5} : {}
 
+  //Esto esque si le deamos a la flechita hacia atras tenemos que ir a la pagina anterior si no es la primera pagina
+  const handlePrevClick = (event) => {
+    //Esto es para quitar los efectods por defecto de los eventos . Esto se hace porque si pulsas un a normalmente se suele reiniciar la pagina y nosotros no queremos eso 
+    event.preventDefault()
+    if(!isFirstPage){
+      //Pongo el onPageChange porque si no lo pones como funcion en react no se guarda el resultado
+      onPageChange(currentPage - 1)
+    }
+  }
+
+  const handleNextClick = (event) => {
+    //Esto es para quitar los efectods por defecto de los eventos . Esto se hace porque si pulsas un a normalmente se suele reiniciar la pagina y nosotros no queremos eso 
+    event.preventDefault()
+    if(!isLastPage){
+      onPageChange(currentPage + 1)
+    }
+  }
+
   return(
     <section className="nav">
 
@@ -30,7 +47,7 @@ export function Paginacion({currentPage = 1 , totalPages = 10}){
 
               {/*Con el style llamo al const con ese style */}
               <li style={stylePrevButton}>
-                <a href="">{"<"}</a>
+                <a href="#" onClick={handlePrevClick} >{"<"}</a>
               </li>
 
               {/*Aqui van las paginas , lo de <a href="">{"1"}</a> etc */}
@@ -41,7 +58,7 @@ export function Paginacion({currentPage = 1 , totalPages = 10}){
 
                 //li class="is-active"><a href="">1</a></li>   
                 
-                <li
+                <li key={page}
                      //Esto lo que hace esque digo que el className si currentPage es igual a la pagina entonces se llame is-active para lo del css , si no (":") entonces el className es una
                     //cadena de texto vacia para que no lo detecte el css
                     className={currentPage === page ? 'is-active' : ''}
@@ -55,7 +72,7 @@ export function Paginacion({currentPage = 1 , totalPages = 10}){
               ))}
 
               <li style={styleNextButton}>
-                <a href="">{">"}</a>
+                <a href="#" onClick={handleNextClick}>{">"}</a>
               </li>
 
             </ul>
